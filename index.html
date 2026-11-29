@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193e32">
+  <meta name="description" content="Make a picture graph that measures one image in units of another.">
+  <title>How Many Cats? · Comparison studio</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="studio.js"></script>
+  <script defer src="capture.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <div class="brand"><img src="assets/mark.svg" alt="" width="39" height="39"><span>How Many <i>Cats?</i></span></div>
+      <button id="guide-open" class="guide-link"><i data-icon="book"></i> Quick guide</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>Comparison studio</h1><p>Measure one image in units of another.</p></div>
+      <button class="primary" id="capture"><i data-icon="frame"></i> Screenshot view</button>
+    </div>
+    <div class="workspace">
+      <aside class="card settings" aria-label="Comparison settings">
+        <div class="tabs" role="tablist" aria-label="Settings">
+          <button role="tab" id="images-tab" aria-controls="images-panel" aria-selected="true"><i data-icon="images"></i> Images</button>
+          <button role="tab" id="title-tab" aria-controls="title-panel" aria-selected="false" tabindex="-1"><i data-icon="type"></i> Title</button>
+        </div>
+        <div id="images-panel" role="tabpanel" aria-labelledby="images-tab">
+          <div id="image-fields"></div>
+          <p class="local-note"><i data-icon="lock"></i> Your uploads stay in this browser.</p>
+        </div>
+        <div id="title-panel" class="title-panel" role="tabpanel" aria-labelledby="title-tab" hidden>
+          <h2>Graph title</h2>
+          <label for="title-text">Title text</label>
+          <textarea id="title-text" rows="3" placeholder="Add a title…">A reptile, measured in cats</textarea>
+          <p class="field-hint">Press Enter to add a line.</p>
+          <label for="title-font">Typeface</label>
+          <select id="title-font"><option value="serif">Serif</option><option value="sans">Sans serif</option><option value="mono">Monospace</option></select>
+          <div class="style-pair">
+            <div><label for="title-size">Size</label><select id="title-size"><option value="24">Small</option><option value="32" selected>Medium</option><option value="42">Large</option><option value="54">Extra large</option></select></div>
+            <div><label for="title-color">Color</label><div class="color-field"><input type="color" id="title-color" value="#243e33"><span id="color-code">#243E33</span></div></div>
+          </div>
+          <span class="field-label" id="emphasis-label">Emphasis</span>
+          <div class="format-tools" role="group" aria-labelledby="emphasis-label">
+            <button class="bold" id="bold" aria-label="Bold" title="Bold" aria-pressed="false">B</button>
+            <button class="italic" id="italic" aria-label="Italic" title="Italic" aria-pressed="false">I</button>
+            <button class="underline" id="underline" aria-label="Underline" title="Underline" aria-pressed="false">U</button>
+          </div>
+        </div>
+      </aside>
+      <section class="card preview" aria-label="Graph preview">
+        <header class="preview-tools"><h2><span class="live-dot"></span> Live preview</h2><label class="grid-control"><i data-icon="grid"></i> Grid<input id="grid" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label></header>
+        <div id="paper-holder">
+          <figure id="paper" class="paper">
+            <figcaption id="graph-title"></figcaption>
+            <div id="plot-host"><svg id="plot" role="img" aria-label="Size comparison graph" xmlns="http://www.w3.org/2000/svg"></svg></div>
+          </figure>
+        </div>
+        <div class="results" aria-label="Measurement results">
+          <div class="result"><span class="metric-icon"><i data-icon="width"></i></span><div><div class="metric-label">Horizontal scale</div><div class="metric-value"><strong id="width-result">8</strong><span>reference lengths</span></div></div></div>
+          <div class="result"><span class="metric-icon"><i data-icon="height"></i></span><div><div class="metric-label">Vertical scale</div><div class="metric-value"><strong id="height-result">3.5</strong><span>reference heights</span></div></div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="guide"><div class="dialog-head"><h2>Quick guide</h2><button class="icon-btn" id="guide-close" aria-label="Close guide"><i data-icon="close"></i></button></div>
+    <ol><li><b>Choose a reference.</b> Replace the cat with any image. Enter its real length (nose to tail for an animal) and height.</li>
+    <li><b>Add your subject.</b> Upload the object you want to measure and enter its dimensions. Use a tight crop so its edges align with the axes.</li>
+    <li><b>Read the pictures.</b> Each copy along the bottom counts one reference length. Each copy up the left counts one reference height. A partial copy shows the remaining fraction.</li>
+    <li><b>Capture your graph.</b> Style the heading in the Title tab. Open Screenshot view, choose a frame, and take a screenshot or save the full-size PNG. Press Esc to return.</li></ol>
+    <p class="guide-foot">The starting dimensions are example values. You can enter different units for the two images.</p>
+  </dialog>
+  <dialog id="capture-dialog" aria-label="Screenshot view">
+    <div class="capture-tools">
+      <button id="capture-exit"><i data-icon="close"></i> Back to studio</button>
+      <label class="format-picker" for="capture-format">Frame
+        <select id="capture-format">
+          <option value="1080x1920">TikTok / Story · 1080 × 1920</option>
+          <option value="1080x1350">Portrait post · 1080 × 1350</option>
+          <option value="1080x1080">Square · 1080 × 1080</option>
+          <option value="1920x1080">Landscape · 1920 × 1080</option>
+          <option value="fit">Fit to graph</option>
+        </select>
+      </label>
+      <button class="primary" id="save-png"><i data-icon="download"></i> Save PNG</button>
+    </div>
+    <p class="error" id="capture-error" role="status"></p>
+    <div id="capture-paper"><svg id="share-frame" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graph for sharing"></svg></div>
+  </dialog>
+</body>
+</html>
